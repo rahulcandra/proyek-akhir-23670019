@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dokumentasi API · Golden Candra Hotel</title><link rel="stylesheet" href="swagger-ui.css"></head>
+<body><div id="swagger"></div>
+<script src="swagger-ui-bundle.js"></script>
+<script>
+// alamat diberi garis miring penutup agar server relatif ".." tetap benar
+if (!/(\/|\.html)$/.test(location.pathname)) location.replace(location.pathname + '/');
+SwaggerUIBundle({ url: 'openapi.yaml', dom_id: '#swagger', persistAuthorization: false });
+</script></body></html>

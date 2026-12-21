@@ -1,0 +1,1965 @@
+openapi: 3.0.3
+info:
+  title: API Golden Candra Hotel
+  version: 2.0.0
+  description: 'Proyek akhir REST API - Rahul Candra Kirana (23670019). Kurs: [Rates By Exchange Rate
+    API](https://www.exchangerate-api.com). Hari libur: Nager.Date.'
+servers:
+- url: ..
+  description: Folder proyek (relatif terhadap /docs)
+security:
+- bearerAuth: []
+paths:
+  /auth/register:
+    post:
+      tags:
+      - Auth
+      summary: Daftar akun baru (role selalu tamu)
+      responses:
+        '201':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  pesan:
+                    type: string
+                  data:
+                    $ref: '#/components/schemas/User'
+              example:
+                pesan: Pendaftaran berhasil
+                data:
+                  id: 3
+                  nama: Budi Tamu
+                  username: tamu
+                  email: tamu@goldencandra.test
+                  role: tamu
+        '400':
+          description: Parameter atau JSON tidak valid
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Parameter atau JSON tidak valid
+        '409':
+          description: Konflik data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Konflik data
+        '422':
+          description: Validasi gagal
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Validasi gagal
+                errors:
+                  field: penjelasan kesalahan
+        '500':
+          description: Kesalahan server
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Kesalahan server
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Register'
+            example:
+              nama: Andi
+              username: andi01
+              email: andi@contoh.test
+              password: rahasia123
+      security: []
+  /auth/login:
+    post:
+      tags:
+      - Auth
+      summary: Login, menghasilkan JWT
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+              example:
+                pesan: Login berhasil
+                token: eyJhbGciOiJIUzI1NiJ9...
+                berlaku_detik: 3600
+                user:
+                  id: 3
+                  nama: Budi Tamu
+                  username: tamu
+                  email: tamu@goldencandra.test
+                  role: tamu
+        '400':
+          description: Parameter atau JSON tidak valid
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Parameter atau JSON tidak valid
+        '401':
+          description: Token tidak ada, rusak, atau kedaluwarsa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Token tidak ada, rusak, atau kedaluwarsa
+        '422':
+          description: Validasi gagal
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Validasi gagal
+                errors:
+                  field: penjelasan kesalahan
+        '429':
+          description: Terlalu banyak login gagal
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Terlalu banyak login gagal
+        '500':
+          description: Kesalahan server
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Kesalahan server
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Login'
+            example:
+              username: admin
+              password: admin12345
+      security: []
+      description: 5 kali gagal dalam 5 menit per IP menghasilkan 429 dengan header Retry-After.
+  /auth/me:
+    get:
+      tags:
+      - Auth
+      summary: Data akun yang sedang login
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+              example:
+                user:
+                  id: 3
+                  nama: Budi Tamu
+                  username: tamu
+                  email: tamu@goldencandra.test
+                  role: tamu
+                  iat: 1797500000
+                  exp: 1797503600
+        '401':
+          description: Token tidak ada, rusak, atau kedaluwarsa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Token tidak ada, rusak, atau kedaluwarsa
+        '500':
+          description: Kesalahan server
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Kesalahan server
+  /users:
+    get:
+      tags:
+      - Pengguna
+      summary: Daftar pengguna (admin)
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/User'
+                  meta:
+                    $ref: '#/components/schemas/Meta'
+              example:
+                data:
+                - id: 3
+                  nama: Budi Tamu
+                  username: tamu
+                  email: tamu@goldencandra.test
+                  role: tamu
+                meta:
+                  page: 1
+                  limit: 10
+                  total: 1
+                  total_halaman: 1
+        '400':
+          description: Parameter atau JSON tidak valid
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Parameter atau JSON tidak valid
+        '401':
+          description: Token tidak ada, rusak, atau kedaluwarsa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Token tidak ada, rusak, atau kedaluwarsa
+        '403':
+          description: Akses ditolak
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Akses ditolak
+        '500':
+          description: Kesalahan server
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Kesalahan server
+      parameters:
+      - name: page
+        in: query
+        required: false
+        description: Halaman
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+      - name: limit
+        in: query
+        required: false
+        description: Jumlah per halaman
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 10
+      - name: q
+        in: query
+        required: false
+        description: Kata kunci pencarian
+        schema:
+          type: string
+      - name: sort
+        in: query
+        required: false
+        description: 'Urutan: id, nama, username, role. Awali "-" untuk menurun'
+        schema:
+          type: string
+  /users/{id}/role:
+    patch:
+      tags:
+      - Pengguna
+      summary: Ubah role pengguna (admin)
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  pesan:
+                    type: string
+                  data:
+                    $ref: '#/components/schemas/User'
+              example:
+                pesan: Role diperbarui
+                data:
+                  id: 3
+                  nama: Budi Tamu
+                  username: tamu
+                  email: tamu@goldencandra.test
+                  role: resepsionis
+        '400':
+          description: Parameter atau JSON tidak valid
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Parameter atau JSON tidak valid
+        '401':
+          description: Token tidak ada, rusak, atau kedaluwarsa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Token tidak ada, rusak, atau kedaluwarsa
+        '403':
+          description: Akses ditolak
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Akses ditolak
+        '404':
+          description: Data tidak ditemukan
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Data tidak ditemukan
+        '409':
+          description: Konflik data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Konflik data
+        '422':
+          description: Validasi gagal
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Validasi gagal
+                errors:
+                  field: penjelasan kesalahan
+        '500':
+          description: Kesalahan server
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Kesalahan server
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+        example: 1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Role'
+            example:
+              role: resepsionis
+  /kamar:
+    get:
+      tags:
+      - Kamar
+      summary: Daftar kamar
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Kamar'
+                  meta:
+                    $ref: '#/components/schemas/Meta'
+              example:
+                data:
+                - id: 1
+                  no_kamar: '101'
+                  tipe: Standard
+                  harga_per_malam: 350000
+                  kapasitas: 2
+                  status: tersedia
+                meta:
+                  page: 1
+                  limit: 10
+                  total: 1
+                  total_halaman: 1
+        '400':
+          description: Parameter atau JSON tidak valid
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Parameter atau JSON tidak valid
+        '401':
+          description: Token tidak ada, rusak, atau kedaluwarsa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Token tidak ada, rusak, atau kedaluwarsa
+        '500':
+          description: Kesalahan server
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Kesalahan server
+      parameters:
+      - name: page
+        in: query
+        required: false
+        description: Halaman
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+      - name: limit
+        in: query
+        required: false
+        description: Jumlah per halaman
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 10
+      - name: q
+        in: query
+        required: false
+        description: Kata kunci pencarian
+        schema:
+          type: string
+      - name: sort
+        in: query
+        required: false
+        description: 'Urutan: no_kamar, tipe, harga, kapasitas. Awali "-" untuk menurun'
+        schema:
+          type: string
+      - name: status
+        in: query
+        required: false
+        description: tersedia / terisi / perawatan
+        schema:
+          type: string
+    post:
+      tags:
+      - Kamar
+      summary: Tambah kamar (admin, resepsionis)
+      responses:
+        '201':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  pesan:
+                    type: string
+                  data:
+                    $ref: '#/components/schemas/Kamar'
+              example:
+                pesan: Kamar ditambahkan
+                data:
+                  id: 1
+                  no_kamar: '101'
+                  tipe: Standard
+                  harga_per_malam: 350000
+                  kapasitas: 2
+                  status: tersedia
+        '400':
+          description: Parameter atau JSON tidak valid
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Parameter atau JSON tidak valid
+        '401':
+          description: Token tidak ada, rusak, atau kedaluwarsa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Token tidak ada, rusak, atau kedaluwarsa
+        '403':
+          description: Akses ditolak
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Akses ditolak
+        '409':
+          description: Konflik data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Konflik data
+        '422':
+          description: Validasi gagal
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Validasi gagal
+                errors:
+                  field: penjelasan kesalahan
+        '500':
+          description: Kesalahan server
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Kesalahan server
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/KamarInput'
+            example:
+              no_kamar: '501'
+              tipe: Suite
+              harga_per_malam: 1500000
+              kapasitas: 4
+              status: tersedia
+  /kamar/{id}:
+    get:
+      tags:
+      - Kamar
+      summary: Detail kamar
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  pesan:
+                    type: string
+                  data:
+                    $ref: '#/components/schemas/Kamar'
+              example:
+                data:
+                  id: 1
+                  no_kamar: '101'
+                  tipe: Standard
+                  harga_per_malam: 350000
+                  kapasitas: 2
+                  status: tersedia
+        '400':
+          description: Parameter atau JSON tidak valid
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Parameter atau JSON tidak valid
+        '401':
+          description: Token tidak ada, rusak, atau kedaluwarsa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Token tidak ada, rusak, atau kedaluwarsa
+        '404':
+          description: Data tidak ditemukan
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Data tidak ditemukan
+        '500':
+          description: Kesalahan server
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Kesalahan server
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+        example: 1
+    put:
+      tags:
+      - Kamar
+      summary: Ubah kamar (admin, resepsionis)
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  pesan:
+                    type: string
+                  data:
+                    $ref: '#/components/schemas/Kamar'
+              example:
+                pesan: Kamar diperbarui
+                data:
+                  id: 1
+                  no_kamar: '101'
+                  tipe: Standard
+                  harga_per_malam: 350000
+                  kapasitas: 2
+                  status: tersedia
+        '400':
+          description: Parameter atau JSON tidak valid
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Parameter atau JSON tidak valid
+        '401':
+          description: Token tidak ada, rusak, atau kedaluwarsa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Token tidak ada, rusak, atau kedaluwarsa
+        '403':
+          description: Akses ditolak
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Akses ditolak
+        '404':
+          description: Data tidak ditemukan
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Data tidak ditemukan
+        '409':
+          description: Konflik data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Konflik data
+        '422':
+          description: Validasi gagal
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Validasi gagal
+                errors:
+                  field: penjelasan kesalahan
+        '500':
+          description: Kesalahan server
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Kesalahan server
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+        example: 1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/KamarInput'
+            example:
+              no_kamar: '501'
+              tipe: Suite
+              harga_per_malam: 1500000
+              kapasitas: 4
+              status: tersedia
+    delete:
+      tags:
+      - Kamar
+      summary: Hapus kamar (admin)
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+              example:
+                pesan: Kamar dihapus
+        '400':
+          description: Parameter atau JSON tidak valid
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Parameter atau JSON tidak valid
+        '401':
+          description: Token tidak ada, rusak, atau kedaluwarsa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Token tidak ada, rusak, atau kedaluwarsa
+        '403':
+          description: Akses ditolak
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Akses ditolak
+        '404':
+          description: Data tidak ditemukan
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Data tidak ditemukan
+        '409':
+          description: Konflik data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Konflik data
+        '500':
+          description: Kesalahan server
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Kesalahan server
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+        example: 1
+  /reservasi:
+    get:
+      tags:
+      - Reservasi
+      summary: Daftar reservasi (tamu hanya miliknya)
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Reservasi'
+                  meta:
+                    $ref: '#/components/schemas/Meta'
+              example:
+                data:
+                - id: 1
+                  kamar_id: 1
+                  user_id: 3
+                  check_in: '2027-03-10'
+                  check_out: '2027-03-12'
+                  jumlah_tamu: 2
+                  total_harga: 700000
+                  status: menunggu
+                  catatan: ''
+                  dibuat: '2026-12-17 20:00:00'
+                  no_kamar: '101'
+                  tipe: Standard
+                  username: tamu
+                  nama_tamu: Budi Tamu
+                meta:
+                  page: 1
+                  limit: 10
+                  total: 1
+                  total_halaman: 1
+        '400':
+          description: Parameter atau JSON tidak valid
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Parameter atau JSON tidak valid
+        '401':
+          description: Token tidak ada, rusak, atau kedaluwarsa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Token tidak ada, rusak, atau kedaluwarsa
+        '500':
+          description: Kesalahan server
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Kesalahan server
+      parameters:
+      - name: page
+        in: query
+        required: false
+        description: Halaman
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+      - name: limit
+        in: query
+        required: false
+        description: Jumlah per halaman
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 10
+      - name: q
+        in: query
+        required: false
+        description: Kata kunci pencarian
+        schema:
+          type: string
+      - name: sort
+        in: query
+        required: false
+        description: 'Urutan: id, check_in, total_harga, status. Awali "-" untuk menurun'
+        schema:
+          type: string
+      - name: status
+        in: query
+        required: false
+        description: Filter status
+        schema:
+          type: string
+    post:
+      tags:
+      - Reservasi
+      summary: Buat reservasi
+      responses:
+        '201':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  pesan:
+                    type: string
+                  data:
+                    $ref: '#/components/schemas/Reservasi'
+              example:
+                pesan: Reservasi dibuat
+                data:
+                  id: 1
+                  kamar_id: 1
+                  user_id: 3
+                  check_in: '2027-03-10'
+                  check_out: '2027-03-12'
+                  jumlah_tamu: 2
+                  total_harga: 700000
+                  status: menunggu
+                  catatan: ''
+                  dibuat: '2026-12-17 20:00:00'
+                  no_kamar: '101'
+                  tipe: Standard
+                  username: tamu
+                  nama_tamu: Budi Tamu
+        '400':
+          description: Parameter atau JSON tidak valid
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Parameter atau JSON tidak valid
+        '401':
+          description: Token tidak ada, rusak, atau kedaluwarsa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Token tidak ada, rusak, atau kedaluwarsa
+        '409':
+          description: Konflik data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Konflik data
+        '422':
+          description: Validasi gagal
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Validasi gagal
+                errors:
+                  field: penjelasan kesalahan
+        '500':
+          description: Kesalahan server
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Kesalahan server
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReservasiInput'
+            example:
+              kamar_id: 1
+              check_in: '2027-04-10'
+              check_out: '2027-04-12'
+              jumlah_tamu: 2
+              catatan: Lantai bawah
+      description: Staf boleh menambah user_id untuk memesankan tamu lain. total_harga dihitung server.
+  /reservasi/{id}:
+    get:
+      tags:
+      - Reservasi
+      summary: Detail reservasi
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  pesan:
+                    type: string
+                  data:
+                    $ref: '#/components/schemas/Reservasi'
+              example:
+                data:
+                  id: 1
+                  kamar_id: 1
+                  user_id: 3
+                  check_in: '2027-03-10'
+                  check_out: '2027-03-12'
+                  jumlah_tamu: 2
+                  total_harga: 700000
+                  status: menunggu
+                  catatan: ''
+                  dibuat: '2026-12-17 20:00:00'
+                  no_kamar: '101'
+                  tipe: Standard
+                  username: tamu
+                  nama_tamu: Budi Tamu
+        '400':
+          description: Parameter atau JSON tidak valid
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Parameter atau JSON tidak valid
+        '401':
+          description: Token tidak ada, rusak, atau kedaluwarsa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Token tidak ada, rusak, atau kedaluwarsa
+        '403':
+          description: Akses ditolak
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Akses ditolak
+        '404':
+          description: Data tidak ditemukan
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Data tidak ditemukan
+        '500':
+          description: Kesalahan server
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Kesalahan server
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+        example: 1
+    put:
+      tags:
+      - Reservasi
+      summary: Ubah reservasi
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  pesan:
+                    type: string
+                  data:
+                    $ref: '#/components/schemas/Reservasi'
+              example:
+                pesan: Reservasi diperbarui
+                data:
+                  id: 1
+                  kamar_id: 1
+                  user_id: 3
+                  check_in: '2027-03-10'
+                  check_out: '2027-03-12'
+                  jumlah_tamu: 2
+                  total_harga: 700000
+                  status: menunggu
+                  catatan: ''
+                  dibuat: '2026-12-17 20:00:00'
+                  no_kamar: '101'
+                  tipe: Standard
+                  username: tamu
+                  nama_tamu: Budi Tamu
+        '400':
+          description: Parameter atau JSON tidak valid
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Parameter atau JSON tidak valid
+        '401':
+          description: Token tidak ada, rusak, atau kedaluwarsa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Token tidak ada, rusak, atau kedaluwarsa
+        '403':
+          description: Akses ditolak
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Akses ditolak
+        '404':
+          description: Data tidak ditemukan
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Data tidak ditemukan
+        '409':
+          description: Konflik data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Konflik data
+        '422':
+          description: Validasi gagal
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Validasi gagal
+                errors:
+                  field: penjelasan kesalahan
+        '500':
+          description: Kesalahan server
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Kesalahan server
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+        example: 1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReservasiInput'
+            example:
+              kamar_id: 1
+              check_in: '2027-04-10'
+              check_out: '2027-04-12'
+              jumlah_tamu: 2
+              catatan: Lantai bawah
+    delete:
+      tags:
+      - Reservasi
+      summary: Hapus reservasi (admin)
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+              example:
+                pesan: Reservasi dihapus
+        '400':
+          description: Parameter atau JSON tidak valid
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Parameter atau JSON tidak valid
+        '401':
+          description: Token tidak ada, rusak, atau kedaluwarsa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Token tidak ada, rusak, atau kedaluwarsa
+        '403':
+          description: Akses ditolak
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Akses ditolak
+        '404':
+          description: Data tidak ditemukan
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Data tidak ditemukan
+        '500':
+          description: Kesalahan server
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Kesalahan server
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+        example: 1
+  /reservasi/{id}/status:
+    patch:
+      tags:
+      - Reservasi
+      summary: Ubah status reservasi
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  pesan:
+                    type: string
+                  data:
+                    $ref: '#/components/schemas/Reservasi'
+              example:
+                pesan: Status reservasi diperbarui
+                data:
+                  id: 1
+                  kamar_id: 1
+                  user_id: 3
+                  check_in: '2027-03-10'
+                  check_out: '2027-03-12'
+                  jumlah_tamu: 2
+                  total_harga: 700000
+                  status: dibatalkan
+                  catatan: ''
+                  dibuat: '2026-12-17 20:00:00'
+                  no_kamar: '101'
+                  tipe: Standard
+                  username: tamu
+                  nama_tamu: Budi Tamu
+        '400':
+          description: Parameter atau JSON tidak valid
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Parameter atau JSON tidak valid
+        '401':
+          description: Token tidak ada, rusak, atau kedaluwarsa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Token tidak ada, rusak, atau kedaluwarsa
+        '403':
+          description: Akses ditolak
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Akses ditolak
+        '404':
+          description: Data tidak ditemukan
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Data tidak ditemukan
+        '409':
+          description: Konflik data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Konflik data
+        '422':
+          description: Validasi gagal
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Validasi gagal
+                errors:
+                  field: penjelasan kesalahan
+        '500':
+          description: Kesalahan server
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Kesalahan server
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+        example: 1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Status'
+            example:
+              status: dikonfirmasi
+      description: menunggu -> dikonfirmasi/dibatalkan, dikonfirmasi -> checkin/dibatalkan, checkin ->
+        selesai. Tamu hanya boleh membatalkan miliknya.
+  /reservasi/{id}/kurs:
+    get:
+      tags:
+      - Pihak ketiga
+      summary: Total harga dalam mata uang asing
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+              example:
+                data:
+                  reservasi_id: 1
+                  total_idr: 700000
+                  mata_uang: USD
+                  total_konversi: 43.75
+                  kurs_idr: 16000
+                  kurs_diperbarui: Thu, 17 Dec 2026 00:02:31 +0000
+                asal_data: langsung
+                sumber:
+                  nama: Rates By Exchange Rate API
+                  url: https://www.exchangerate-api.com
+        '400':
+          description: Parameter atau JSON tidak valid
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Parameter atau JSON tidak valid
+        '401':
+          description: Token tidak ada, rusak, atau kedaluwarsa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Token tidak ada, rusak, atau kedaluwarsa
+        '403':
+          description: Akses ditolak
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Akses ditolak
+        '404':
+          description: Data tidak ditemukan
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Data tidak ditemukan
+        '422':
+          description: Validasi gagal
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Validasi gagal
+                errors:
+                  field: penjelasan kesalahan
+        '500':
+          description: Kesalahan server
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Kesalahan server
+        '503':
+          description: Layanan tidak tersedia
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Layanan tidak tersedia
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+        example: 1
+      - name: mata_uang
+        in: query
+        required: false
+        description: Kode mata uang 3 huruf
+        schema:
+          type: string
+          default: USD
+  /reservasi/{id}/libur:
+    get:
+      tags:
+      - Pihak ketiga
+      summary: Hari libur nasional selama menginap
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+              example:
+                data:
+                  reservasi_id: 2
+                  check_in: '2027-05-01'
+                  check_out: '2027-05-03'
+                  ada_libur: true
+                  hari_libur:
+                  - tanggal: '2027-05-01'
+                    nama: Labour Day
+                asal_data: cache
+                sumber:
+                  nama: Nager.Date
+                  url: https://nagerholidays.com
+        '400':
+          description: Parameter atau JSON tidak valid
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Parameter atau JSON tidak valid
+        '401':
+          description: Token tidak ada, rusak, atau kedaluwarsa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Token tidak ada, rusak, atau kedaluwarsa
+        '403':
+          description: Akses ditolak
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Akses ditolak
+        '404':
+          description: Data tidak ditemukan
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Data tidak ditemukan
+        '500':
+          description: Kesalahan server
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Kesalahan server
+        '503':
+          description: Layanan tidak tersedia
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Layanan tidak tersedia
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+        example: 1
+  /libur:
+    get:
+      tags:
+      - Pihak ketiga
+      summary: Hari libur nasional per tahun
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+              example:
+                data:
+                - tanggal: '2027-01-01'
+                  nama: New Year's Day
+                tahun: 2027
+                asal_data: langsung
+                sumber:
+                  nama: Nager.Date
+                  url: https://nagerholidays.com
+        '401':
+          description: Token tidak ada, rusak, atau kedaluwarsa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Token tidak ada, rusak, atau kedaluwarsa
+        '422':
+          description: Validasi gagal
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Validasi gagal
+                errors:
+                  field: penjelasan kesalahan
+        '500':
+          description: Kesalahan server
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Kesalahan server
+        '503':
+          description: Layanan tidak tersedia
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Layanan tidak tersedia
+      parameters:
+      - name: tahun
+        in: query
+        required: false
+        description: Tahun berjalan s.d. +5
+        schema:
+          type: integer
+  /logs:
+    get:
+      tags:
+      - Log
+      summary: Log API (admin)
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Log'
+                  meta:
+                    $ref: '#/components/schemas/Meta'
+              example:
+                data:
+                - id: 1
+                  waktu: '2026-12-17 20:00:00'
+                  jenis: masuk
+                  method: POST
+                  path: /auth/login
+                  status: 200
+                  ip: 127.0.0.1
+                  username: admin
+                  durasi_ms: 63
+                  pesan: Login berhasil
+                meta:
+                  page: 1
+                  limit: 10
+                  total: 1
+                  total_halaman: 1
+        '400':
+          description: Parameter atau JSON tidak valid
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Parameter atau JSON tidak valid
+        '401':
+          description: Token tidak ada, rusak, atau kedaluwarsa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Token tidak ada, rusak, atau kedaluwarsa
+        '403':
+          description: Akses ditolak
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Akses ditolak
+        '500':
+          description: Kesalahan server
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                pesan: Kesalahan server
+      parameters:
+      - name: page
+        in: query
+        required: false
+        description: Halaman
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+      - name: limit
+        in: query
+        required: false
+        description: Jumlah per halaman
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 10
+      - name: q
+        in: query
+        required: false
+        description: Kata kunci pencarian
+        schema:
+          type: string
+      - name: sort
+        in: query
+        required: false
+        description: 'Urutan: id, waktu, status, durasi. Awali "-" untuk menurun'
+        schema:
+          type: string
+      - name: status
+        in: query
+        required: false
+        description: Kode status HTTP
+        schema:
+          type: integer
+      - name: username
+        in: query
+        required: false
+        description: Username
+        schema:
+          type: string
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    Error:
+      type: object
+      properties:
+        pesan:
+          type: string
+        errors:
+          type: object
+          additionalProperties:
+            type: string
+    Meta:
+      type: object
+      properties:
+        page:
+          type: integer
+        limit:
+          type: integer
+        total:
+          type: integer
+        total_halaman:
+          type: integer
+    Register:
+      type: object
+      properties:
+        nama:
+          type: string
+          maxLength: 100
+        username:
+          type: string
+          pattern: ^[A-Za-z0-9]{4,30}$
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+          minLength: 8
+          maxLength: 72
+      required:
+      - nama
+      - username
+      - email
+      - password
+    Login:
+      type: object
+      properties:
+        username:
+          type: string
+        password:
+          type: string
+      required:
+      - username
+      - password
+    Role:
+      type: object
+      properties:
+        role:
+          type: string
+          enum:
+          - admin
+          - resepsionis
+          - tamu
+      required:
+      - role
+    Status:
+      type: object
+      properties:
+        status:
+          type: string
+          enum:
+          - menunggu
+          - dikonfirmasi
+          - checkin
+          - selesai
+          - dibatalkan
+      required:
+      - status
+    User:
+      type: object
+      properties:
+        id:
+          type: integer
+        nama:
+          type: string
+        username:
+          type: string
+        email:
+          type: string
+        role:
+          type: string
+          enum:
+          - admin
+          - resepsionis
+          - tamu
+    KamarInput:
+      type: object
+      properties:
+        no_kamar:
+          type: string
+          pattern: ^[A-Za-z0-9-]{1,10}$
+        tipe:
+          type: string
+          enum:
+          - Standard
+          - Deluxe
+          - Suite
+          - Family
+        harga_per_malam:
+          type: integer
+          minimum: 50000
+          maximum: 50000000
+        kapasitas:
+          type: integer
+          minimum: 1
+          maximum: 10
+        status:
+          type: string
+          enum:
+          - tersedia
+          - terisi
+          - perawatan
+      required:
+      - no_kamar
+      - tipe
+      - harga_per_malam
+      - kapasitas
+      - status
+    Kamar:
+      type: object
+      properties:
+        id:
+          type: integer
+        no_kamar:
+          type: string
+          pattern: ^[A-Za-z0-9-]{1,10}$
+        tipe:
+          type: string
+          enum:
+          - Standard
+          - Deluxe
+          - Suite
+          - Family
+        harga_per_malam:
+          type: integer
+          minimum: 50000
+          maximum: 50000000
+        kapasitas:
+          type: integer
+          minimum: 1
+          maximum: 10
+        status:
+          type: string
+          enum:
+          - tersedia
+          - terisi
+          - perawatan
+    ReservasiInput:
+      type: object
+      properties:
+        kamar_id:
+          type: integer
+        check_in:
+          type: string
+          format: date
+        check_out:
+          type: string
+          format: date
+        jumlah_tamu:
+          type: integer
+          minimum: 1
+          maximum: 10
+        catatan:
+          type: string
+          maxLength: 200
+        user_id:
+          type: integer
+          description: Hanya dipakai bila pengirim admin/resepsionis
+      required:
+      - kamar_id
+      - check_in
+      - check_out
+      - jumlah_tamu
+    Reservasi:
+      type: object
+      properties:
+        id:
+          type: integer
+        user_id:
+          type: integer
+        kamar_id:
+          type: integer
+        check_in:
+          type: string
+          format: date
+        check_out:
+          type: string
+          format: date
+        jumlah_tamu:
+          type: integer
+          minimum: 1
+          maximum: 10
+        catatan:
+          type: string
+          maxLength: 200
+        total_harga:
+          type: integer
+        status:
+          type: string
+          enum:
+          - menunggu
+          - dikonfirmasi
+          - checkin
+          - selesai
+          - dibatalkan
+        dibuat:
+          type: string
+        no_kamar:
+          type: string
+        tipe:
+          type: string
+          enum:
+          - Standard
+          - Deluxe
+          - Suite
+          - Family
+        username:
+          type: string
+        nama_tamu:
+          type: string
+    Log:
+      type: object
+      properties:
+        id:
+          type: integer
+        waktu:
+          type: string
+        jenis:
+          type: string
+          enum:
+          - masuk
+          - keluar
+        method:
+          type: string
+        path:
+          type: string
+        status:
+          type: integer
+        ip:
+          type: string
+        username:
+          type: string
+          nullable: true
+        durasi_ms:
+          type: integer
+        pesan:
+          type: string

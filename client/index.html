@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="id"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Golden Candra Hotel · Rahul Candra Kirana 23670019</title>
+<link rel="stylesheet" href="style.css">
+</head><body>
+
+<section id="viewLogin" class="login">
+  <div class="login-hero"><h1>Golden Candra<br>Hotel</h1><p>Reservasi &amp; Manajemen Kamar</p></div>
+  <div class="login-card">
+    <form id="formLogin" style="display:flex;flex-direction:column;gap:1rem">
+      <h2>Selamat datang</h2><p class="muted">Masuk untuk memesan atau mengelola kamar.</p>
+      <label>Username<input id="lUser" required autocomplete="username"></label>
+      <label>Password<input id="lPass" type="password" required autocomplete="current-password"></label>
+      <button class="btn gold" id="btnLogin">Masuk</button>
+      <button type="button" class="tautan" id="keDaftar">Belum punya akun? Daftar</button>
+    </form>
+    <form id="formDaftar" hidden style="display:flex;flex-direction:column;gap:.8rem">
+      <h2>Buat akun</h2>
+      <label>Nama<input id="dNama" required maxlength="100"><em data-e="nama"></em></label>
+      <label>Username (4-30 huruf/angka)<input id="dUser" required maxlength="30" autocomplete="username"><em data-e="username"></em></label>
+      <label>Email<input id="dEmail" type="email" required><em data-e="email"></em></label>
+      <label>Password (min. 8 karakter)<input id="dPass" type="password" required autocomplete="new-password"><em data-e="password"></em></label>
+      <button class="btn gold" id="btnDaftar">Daftar</button>
+      <button type="button" class="tautan" id="keLogin">Sudah punya akun? Masuk</button>
+    </form>
+    <small class="muted">Rahul Candra Kirana · 23670019</small>
+  </div>
+</section>
+
+<div id="viewApp" hidden>
+  <header class="top">
+    <div><h1>Golden Candra Hotel</h1><small>Rahul Candra Kirana · 23670019</small></div>
+    <nav id="nav"></nav>
+    <div class="who"><span class="badge-role" id="whoRole"></span><span id="whoName"></span>
+      <button class="btn ghost" id="btnLogout" title="Keluar">Keluar</button></div>
+  </header>
+  <main id="main"></main>
+  <footer>Rahul Candra Kirana · 23670019 · Kurs: <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Rates By Exchange Rate API</a> · Libur: <a href="https://nagerholidays.com" target="_blank" rel="noopener">Nager.Date</a></footer>
+</div>
+
+<dialog id="dlg"><form id="dlgForm"></form></dialog>
+<div id="toasts"></div>
+<script src="app.js"></script>
+</body></html>

@@ -1,0 +1,16 @@
+Options -Indexes
+RewriteEngine On
+# Teruskan header Authorization ke PHP (Apache sering membuangnya)
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+# File rahasia / internal tidak boleh diunduh
+RewriteRule (^|/)\.(env|git) - [F,L]
+RewriteRule ^(database|postman)(/|$) - [F,L]
+RewriteRule ^(Dockerfile|docker-compose\.yml|router\.php|README\.md)$ - [F,L]
+
+# /client dan /docs dilayani langsung
+RewriteRule ^$ client/ [R=302,L]
+RewriteRule ^(client|docs)(/|$) - [L]
+
+# Selain itu ke API
+RewriteRule ^ server/index.php [L]
