@@ -1,113 +1,115 @@
-/* ===== Warna & ukuran (tinggal ubah di sini untuk ganti tema) ===== */
+/* Golden Candra Hotel: hijau laut malam, kuningan, dan lengkung jendela hotel */
+@import url('https://fonts.googleapis.com/css2?family=Marcellus&family=Mulish:wght@400;600;700&display=swap');
 :root{
-  --dark:#16130d; --dark2:#2a2417; --gold:#d4a937; --gold-d:#b48a1c;
-  --bg:#faf7f0; --card:#fff; --text:#2b2619; --muted:#80786a; --line:#ece6d6;
-  --ok:#17a673; --warn:#e29a1f; --bad:#dc4c4c;
-  --r:18px; --shadow:0 8px 30px rgba(22,19,13,.08);
+  --ink:#0e2b2e; --ink2:#1b4a4c; --brass:#b98f45; --brass2:#e6c784; --bg:#f2f3ee; --card:#fff;
+  --text:#1d2b2c; --muted:#65736f; --line:#dde1da; --ok:#19704f; --warn:#8a5a0a; --bad:#a63a3a;
+  --serif:'Marcellus',Georgia,serif; --sans:'Mulish','Segoe UI',sans-serif;
 }
 *{box-sizing:border-box;margin:0}
-body{font-family:Poppins,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
-h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:700}
-.muted{color:var(--muted);font-size:.9rem}
+body{font:15px/1.55 var(--sans);background:var(--bg);color:var(--text)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.15}
+a{color:inherit}
 [hidden]{display:none!important}
-body[data-role=user] .admin-only{display:none!important}   /* role user: elemen admin disembunyikan */
+body[data-role=tamu] .staf-only,body[data-role=tamu] .admin-only,body[data-role=resepsionis] .admin-only{display:none!important}
+.muted{color:var(--muted);font-size:.9rem}
 
-/* ===== Tombol ===== */
-.btn{border:0;border-radius:99px;padding:.65rem 1.3rem;font:600 .85rem Poppins;cursor:pointer;display:inline-flex;gap:.45rem;align-items:center;justify-content:center;transition:.2s}
-.btn.gold{background:linear-gradient(135deg,var(--gold),var(--gold-d));color:#fff;box-shadow:0 4px 14px rgba(212,169,55,.4)}
-.btn.gold:hover{transform:translateY(-2px)}
-.btn.ghost{background:rgba(255,255,255,.12);color:#fff} .btn.ghost.dark{background:#f0ebdc;color:var(--text)}
-.btn.danger{background:var(--bad);color:#fff}
-.btn:disabled{opacity:.6;cursor:wait}
+.btn{border:1px solid transparent;border-radius:4px;padding:.65rem 1.2rem;font:700 .85rem var(--sans);cursor:pointer;background:#e9ece5;color:var(--ink);transition:background .2s,color .2s}
+.btn:hover{background:var(--ink);color:#fff}
+.btn.gold{background:var(--brass2);color:var(--ink)}
+.btn.gold:hover{background:var(--brass);color:#fff}
+.btn.ghost{background:transparent;border-color:rgba(255,255,255,.4);color:#fff}
+.btn.ghost.dark{border-color:var(--line);color:var(--ink);background:#fff}
+.btn.ghost.dark:hover{border-color:var(--ink)}
+.btn.del:hover{background:var(--bad);color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
 
-/* ===== Login ===== */
-.login{min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr}
-.login-hero{background:radial-gradient(circle at 30% 20%,#4a3b15,transparent 60%),var(--dark);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:3rem;gap:.8rem}
-.login-hero i{font-size:3.2rem;color:var(--gold)}
-.login-hero h1{font-size:3.6rem;line-height:1;color:var(--gold)}
-.login-hero p{opacity:.7;letter-spacing:.2em;text-transform:uppercase;font-size:.75rem}
-.login-card{align-self:center;justify-self:center;width:min(380px,90%);display:flex;flex-direction:column;gap:1rem}
-.login-card h2{font-size:2.2rem}
-label{display:flex;flex-direction:column;gap:.3rem;font-size:.82rem;font-weight:500}
-input,select{padding:.7rem .9rem;border:1px solid var(--line);border-radius:12px;font:inherit;background:#fff}
-input:focus,select:focus{outline:2px solid var(--gold);border-color:transparent}
-em{color:var(--bad);font-size:.78rem;font-style:normal}
+label{display:flex;flex-direction:column;gap:.3rem;font-size:.85rem;font-weight:600}
+input,select{padding:.7rem .85rem;border:1px solid var(--line);border-radius:4px;font:inherit;background:#fff;color:var(--text);max-width:100%}
+em{color:var(--bad);font-size:.8rem;font-style:normal}
 
-/* ===== Header ===== */
-.top{background:var(--dark);color:#fff;display:flex;align-items:center;gap:1.5rem;padding:.9rem 1.5rem;position:sticky;top:0;z-index:5;flex-wrap:wrap}
-.top h1{font-size:1.6rem;color:var(--gold)} .top small{opacity:.6}
-.top nav{display:flex;gap:.4rem;flex:1}
-.tab{background:none;border:0;color:#cfc8b4;padding:.5rem 1rem;border-radius:99px;cursor:pointer;font:500 .85rem Poppins}
-.tab.active{background:var(--gold);color:var(--dark)}
-.who{display:flex;gap:.6rem;align-items:center}
-.badge-role{background:var(--gold);color:var(--dark);font-size:.65rem;font-weight:700;padding:.15rem .6rem;border-radius:99px;text-transform:uppercase}
-
-/* ===== Konten ===== */
-main{max-width:1200px;margin:auto;padding:1.5rem}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:1.3rem}
-.stat{background:var(--card);border-radius:var(--r);padding:1.1rem 1.3rem;box-shadow:var(--shadow);text-align:center}
-.stat b{font:700 2.2rem 'Cormorant Garamond';color:var(--gold-d)} .stat span{display:block;color:var(--muted);font-size:.78rem}
-.toolbar{display:flex;gap:.8rem;flex-wrap:wrap;align-items:center;margin-bottom:1.3rem}
-.search{flex:1;min-width:200px;position:relative} .search i{position:absolute;left:1rem;top:.8rem;color:var(--muted)} .search input{width:100%;padding-left:2.5rem;border-radius:99px}
-.chips{display:flex;gap:.4rem;flex-wrap:wrap}
-.chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:.45rem 1rem;font:500 .78rem Poppins;cursor:pointer}
-.chip.active{background:var(--dark);color:var(--gold);border-color:var(--dark)}
-
-/* ===== Kartu kamar ===== */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.2rem}
-.kamar{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden;transition:.25s;border-top:5px solid var(--gold)}
-.kamar:hover{transform:translateY(-5px)}
-.kamar .head{padding:1.1rem 1.3rem .3rem;display:flex;justify-content:space-between;align-items:flex-start}
-.kamar .no{font:700 2.2rem 'Cormorant Garamond';line-height:1} .kamar .tipe{color:var(--muted);font-size:.8rem}
-.kamar .body{padding:.5rem 1.3rem 1rem;display:grid;gap:.3rem}
-.harga{font:700 1.15rem Poppins;color:var(--gold-d)} .harga small{font-weight:400;color:var(--muted)}
-.kamar .meta{color:var(--muted);font-size:.85rem}
-.kamar .aksi{display:flex;gap:.5rem;padding:0 1.3rem 1.2rem}
-.kamar .aksi .btn{flex:1;padding:.5rem;background:#f0ebdc;color:var(--text)}
-.kamar .aksi .btn.del:hover{background:var(--bad);color:#fff} .kamar .aksi .btn.edit:hover{background:var(--gold);color:#fff}
-.pill{font-size:.68rem;font-weight:700;padding:.2rem .7rem;border-radius:99px;text-transform:capitalize}
-.pill.tersedia{background:#d6f5e8;color:var(--ok)} .pill.terisi{background:#fbe0e0;color:var(--bad)} .pill.perawatan{background:#fdecd0;color:var(--warn)}
-
-/* ===== Loading & data kosong ===== */
-.skel{height:200px;border-radius:var(--r);background:linear-gradient(90deg,#efe9d8 25%,#f8f4e8 50%,#efe9d8 75%);background-size:200% 100%;animation:sh 1.2s infinite}
-@keyframes sh{to{background-position:-200% 0}}
-.empty{grid-column:1/-1;text-align:center;padding:3rem;color:var(--muted)} .empty i{font-size:3rem;color:var(--gold);display:block}
-
-/* ===== Tabel log ===== */
-.table-wrap{background:#fff;border-radius:var(--r);box-shadow:var(--shadow);overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:.8rem}
-th{background:var(--dark);color:var(--gold);text-align:left;padding:.8rem} td{padding:.55rem .8rem;border-bottom:1px solid var(--line);white-space:nowrap}
-.st{font-weight:700} .st.s2{color:var(--ok)} .st.s4{color:var(--warn)} .st.s5{color:var(--bad)}
-
-/* ===== Modal ===== */
-dialog{border:0;border-radius:var(--r);padding:1.7rem;width:min(460px,92%);box-shadow:0 20px 60px rgba(0,0,0,.3)}
-dialog::backdrop{background:rgba(22,19,13,.6);backdrop-filter:blur(3px)}
-dialog[open],dialog form{display:flex;flex-direction:column;gap:.9rem} dialog h3{font-size:1.7rem}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:.8rem} .actions{display:flex;gap:.6rem;justify-content:flex-end}
-
-/* ===== Toast ===== */
-#toasts{position:fixed;right:1rem;bottom:1rem;display:grid;gap:.5rem;z-index:50}
-.toast{background:var(--dark);color:#fff;padding:.8rem 1.1rem;border-radius:12px;border-left:4px solid var(--ok);box-shadow:var(--shadow);animation:in .25s}
-.toast.err{border-color:var(--bad)} @keyframes in{from{opacity:0;transform:translateX(30px)}}
-
-/* ===== Responsif (ponsel) ===== */
-@media(max-width:780px){
-  .login{grid-template-columns:1fr} .login-hero{padding:2rem;text-align:center;align-items:center} .login-hero h1{font-size:2.4rem}
-  .login-card{padding:2rem 0}
-  .stats{grid-template-columns:repeat(2,1fr)} .row{grid-template-columns:1fr}
-  .top{gap:.6rem} .top nav{order:3;flex-basis:100%}
+/* Login: hero berupa fasad hotel dengan jendela lengkung menyala */
+.login{min-height:100vh;display:grid;grid-template-columns:1.15fr 1fr;background:#fff}
+.login-hero{position:relative;overflow:hidden;color:#fff;padding:4rem 3rem 19rem;text-align:center;background:linear-gradient(#081c20,var(--ink2))}
+.login-hero h1{font-size:clamp(2.4rem,5vw,4.2rem);color:var(--brass2)}
+.login-hero p{margin-top:1rem;font-size:1.05rem;opacity:.85}
+.login-hero::after{content:"";position:absolute;left:10%;right:10%;bottom:0;height:15rem;border-top:6px solid var(--brass);
+  background:
+    radial-gradient(circle at 50% 22px,#f4d58d 21px,transparent 22px) 0 0/72px 96px,
+    linear-gradient(#f4d58d,#d9a94f) 50% 22px/42px 48px,
+    #0a2023;
+  background-repeat:repeat,repeat,repeat;
+  -webkit-mask:linear-gradient(#000,#000);
 }
-/* ===== Tambahan proyek akhir ===== */
-body[data-role=tamu] .staf-only, body[data-role=resepsionis] .admin-only, body[data-role=tamu] .admin-only{display:none!important}
-body[data-role=tamu] .staf-only{display:none!important}
-.top nav{overflow-x:auto}
-.login-card .tautan{background:none;border:0;color:var(--gold-d);cursor:pointer;font:600 .85rem Poppins;text-align:left}
-.pager{display:flex;gap:.6rem;align-items:center;justify-content:center;margin:1rem 0}
-.filters{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1rem} .filters input,.filters select{min-width:140px}
-.pill.menunggu{background:#fdecd0;color:var(--warn)} .pill.dikonfirmasi,.pill.checkin{background:#d6f5e8;color:var(--ok)}
-.pill.selesai{background:#e8e8e8;color:#555} .pill.dibatalkan{background:#fbe0e0;color:var(--bad)}
-.kamar .aksi{flex-wrap:wrap}
-.info{background:#fff;border-radius:12px;padding:.8rem 1rem;font-size:.85rem;box-shadow:var(--shadow)}
+.login-card{align-self:center;justify-self:center;width:min(380px,88%);padding:2rem 0;display:flex;flex-direction:column;gap:1.2rem}
+.login-card h2{font-size:2.1rem}
+.login-card .tautan{background:none;border:0;cursor:pointer;color:var(--ink2);font:600 .9rem var(--sans);text-decoration:underline}
+
+/* Header */
+.top{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.6rem;padding:.9rem 1.5rem;background:var(--ink);color:#fff;border-bottom:3px solid var(--brass)}
+.top h1{font-size:1.45rem;color:var(--brass2)}
+.top small{opacity:.7}
+.top nav{flex:1;display:flex;gap:.2rem;overflow-x:auto}
+.tab{background:none;border:0;border-bottom:2px solid transparent;color:#cfdcd8;padding:.5rem .8rem;cursor:pointer;font:600 .9rem var(--sans);white-space:nowrap}
+.tab.active{color:#fff;border-color:var(--brass2)}
+.who{display:flex;gap:.6rem;align-items:center}
+.badge-role{border:1px solid var(--brass);color:var(--brass2);border-radius:4px;padding:.1rem .55rem;font-size:.75rem;text-transform:capitalize}
+
+/* Isi */
+main{max-width:1180px;margin:auto;padding:2rem 1.5rem;min-height:70vh}
+.toolbar,.filters{display:flex;flex-wrap:wrap;gap:.7rem;margin-bottom:1.5rem}
+.search{flex:1;min-width:200px}
+.search input{width:100%}
+.filters input,.filters select{min-width:140px}
+
+/* Kartu kamar: nomor kamar dalam bingkai pintu lengkung */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.4rem}
+.kamar{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:140px 140px 8px 8px;overflow:hidden}
+.kamar:hover{border-color:var(--brass)}
+.kamar .head{display:flex;flex-direction:column;align-items:center;gap:.7rem;padding:2.2rem 1rem 1.2rem;color:#fff;background:linear-gradient(var(--ink),var(--ink2))}
+.kamar .head>div{text-align:center}
+.kamar .no{font:3.4rem/1 var(--serif);color:var(--brass2)}
+.kamar .tipe{font:1.1rem var(--serif)}
+.kamar .body{text-align:center;padding:1.1rem}
+.harga{font:1.5rem var(--serif);color:var(--ink)}
+.harga small,.kamar .meta{font:.85rem var(--sans);color:var(--muted)}
+.kamar .aksi{display:flex;flex-wrap:wrap;gap:.5rem;padding:0 1rem 1.1rem;margin-top:auto}
+.kamar .aksi .btn{flex:1}
+
+.pill{display:inline-block;font-size:.75rem;font-weight:700;padding:.15rem .7rem;border-radius:99px;text-transform:capitalize;background:#e7e9e6;color:#4d5654}
+.pill.tersedia,.pill.dikonfirmasi,.pill.checkin{background:#d9f0e4;color:var(--ok)}
+.pill.terisi,.pill.dibatalkan{background:#f8e0de;color:var(--bad)}
+.pill.perawatan,.pill.menunggu{background:#faecc9;color:var(--warn)}
+
+.skel{height:300px;border-radius:140px 140px 8px 8px;background:#e5e8e1}
+.empty{grid-column:1/-1;text-align:center;padding:3rem;color:var(--muted)}
+
+/* Tabel, info, halaman */
+.table-wrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:8px}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th{background:var(--ink);color:var(--brass2);font-weight:600;text-align:left;padding:.85rem}
+td{padding:.65rem .85rem;border-bottom:1px solid var(--line);white-space:nowrap}
+tbody tr:hover{background:#f7f8f4}
+td .btn{padding:.3rem .65rem;font-size:.75rem}
+.st{font-weight:700}.st.s2{color:var(--ok)}.st.s4{color:var(--warn)}.st.s5{color:var(--bad)}
+.info{background:#fff;border:1px solid var(--brass);border-radius:8px;padding:1rem;margin-bottom:1rem}
 .info small{color:var(--muted)}
-footer{text-align:center;color:var(--muted);font-size:.75rem;padding:1.5rem}
-.table-wrap td .btn{padding:.3rem .7rem;font-size:.72rem;background:#f0ebdc;color:var(--text)}
+.pager{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.8rem;margin:1.6rem 0}
+footer{background:var(--ink);color:#b9c8c4;text-align:center;font-size:.8rem;padding:1.6rem}
+
+dialog{width:min(460px,92%);border:0;border-top:5px solid var(--brass);border-radius:8px;padding:1.7rem}
+dialog::backdrop{background:rgba(8,28,32,.7)}
+dialog form{display:flex;flex-direction:column;gap:.9rem}
+.actions{display:flex;justify-content:flex-end;gap:.6rem}
+
+#toasts{position:fixed;right:1rem;bottom:1rem;left:auto;display:grid;gap:.5rem;z-index:50;max-width:calc(100% - 2rem)}
+.toast{background:var(--ink);color:#fff;padding:.8rem 1.1rem;border-radius:6px;border-left:4px solid #5cc99a}
+.toast.err{border-color:#ee8a80}
+
+@media(max-width:780px){
+  .login{grid-template-columns:1fr}
+  .login-hero{padding:2rem 1rem 9rem}
+  .login-hero::after{height:7rem}
+  .top nav{order:3;flex-basis:100%}
+  main{padding:1.2rem 1rem}
+}
