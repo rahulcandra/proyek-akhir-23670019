@@ -1,8 +1,0 @@
-cd C:\laragon\www\proyek-akhir-tws-rahul
-php -S localhost:8080 router.php
-http://localhost:8080/client/ jalankan ini di chrome
-
-`admin` | `admin12345` |
-`resepsionis` | `resepsionis123` |
-`tamu` | `tamu12345` |
-`tamu2` | `tamu12345` |
