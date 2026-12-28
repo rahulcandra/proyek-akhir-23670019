@@ -7,7 +7,7 @@ Aplikasi reservasi hotel: PHP + MySQL/MariaDB + PDO, JWT, client web, dokumentas
 ## Cara menjalankan
 
 ### A. Laragon (utama)
-1. Salin folder ini ke `cd C:\laragon\www\proyek-akhir-tws-rahul`.
+1. Salin folder ini ke `cd C:\laragon\www\proyek-akhir-23670019`.
 2. Buka phpMyAdmin / HeidiSQL, jalankan `database/database.sql` (membuat database `db_hotel` beserta akun uji).
 3. Salin `.env.example` menjadi `.env`, lalu isi `JWT_SECRET` dengan teks acak minimal 32 karakter. Isi `DB_USER`/`DB_PASS` bila bukan bawaan Laragon.
 4. Aktifkan ekstensi `curl` dan `pdo_mysql` (bawaan Laragon sudah aktif). Restart Laragon.
