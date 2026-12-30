@@ -7,14 +7,14 @@ Aplikasi reservasi hotel: PHP + MySQL/MariaDB + PDO, JWT, client web, dokumentas
 ## Cara menjalankan
 
 ### A. Laragon (utama)
-1. Salin folder ini ke `cd C:\laragon\www\proyek-akhir-23670019`.
+1. Salin folder ini ke `C:\laragon\www\proyek-akhir-23670019`.
 2. Buka phpMyAdmin / HeidiSQL, jalankan `database/database.sql` (membuat database `db_hotel` beserta akun uji).
 3. Salin `.env.example` menjadi `.env`, lalu isi `JWT_SECRET` dengan teks acak minimal 32 karakter. Isi `DB_USER`/`DB_PASS` bila bukan bawaan Laragon.
 4. Aktifkan ekstensi `curl` dan `pdo_mysql` (bawaan Laragon sudah aktif). Restart Laragon.
 5. Buka:
-   - Client: `http://proyek-akhir-tws-rahul.test/`
-   - Swagger UI: `http://proyek-akhir-tws-rahul.test/docs/`
-   - API: `http://proyek-akhir-tws-rahul.test/` + endpoint (mis. `/kamar`)
+   - Client: `http://proyek-akhir-23670019.test/`
+   - Swagger UI: `http://proyek-akhir-23670019.test/docs/`
+   - API: `http://proyek-akhir-23670019.test/` + endpoint (mis. `/kamar`)
 
 ### B. Server bawaan PHP (tanpa Apache)
 ```
@@ -24,7 +24,9 @@ php -S localhost:8080 router.php
 Buka `http://localhost:8080/`.
 
 ### C. Docker (bonus)
+Salin `.env.example` menjadi `.env` dan isi `JWT_SECRET` (minimal 32 karakter), lalu jalankan:
 ```
+cp .env.example .env
 docker compose up -d --build
 ```
 Buka `http://localhost:8080/`. Database terisi otomatis dari `database/database.sql`. Cek dengan `docker compose ps`.
@@ -75,7 +77,7 @@ Dipanggil dari server dengan cURL, timeout 5 detik, hasil disaring, dicatat di l
 
 | API | Dipakai untuk | Endpoint di app | Cache | Sumber/syarat |
 |---|---|---|---|---|
-| ExchangeRate-API Open Access (`open.er-api.com/v6/latest/USD`) | Total reservasi dalam mata uang asing | `GET /reservasi/{id}/kurs?mata_uang=USD` | 12 jam | Wajib atribusi: tautan ke [exchangerate-api.com](https://www.exchangerate-api.com) tampil di respons dan footer client. Data tidak boleh didistribusikan ulang. |
+| ExchangeRate-API Open Access (`open.er-api.com/v6/latest/USD`) | Total reservasi dalam mata uang asing | `GET /reservasi/{id}/kurs?mata_uang=USD` | 12 jam | Wajib atribusi: tautan ke [exchangerate-api.com](https://www.exchangerate-api.com) tampil di respons client. Data tidak boleh didistribusikan ulang. |
 | Nager.Date | Hari libur nasional selama menginap | `GET /reservasi/{id}/libur`, `GET /libur?tahun=` | 7 hari | [nagerholidays.com](https://nagerholidays.com) |
 
 **Catatan perubahan:** lembar tugas menyebut `date.nager.at/api/v3/...`. Versi v3 itu dinyatakan berakhir pada **31 Januari 2027**, sehingga saya memakai v4 (`nagerholidays.com/api/v4/Holidays/ID/{tahun}`, urutan negara lalu tahun). Bila alamat berubah lagi, cukup ubah `LIBUR_URL` di `.env`.
@@ -88,3 +90,7 @@ database/  database.sql
 docs/      openapi.yaml + Swagger UI
 postman/   koleksi Postman
 ```
+
+## Pernyataan penggunaan AI
+
+Saya memakai AI (Claude) untuk memeriksa proyek terhadap ketentuan tugas.
